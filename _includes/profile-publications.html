@@ -1,0 +1,28 @@
+{% assign item_count = include.count | default: include.items.size %}
+<ul class="publication-list" role="list">
+  {% for publication in include.items limit: item_count %}
+    <li class="publication-item">
+      <div class="publication-year">
+        {% if publication.date %}
+          <time datetime="{{ publication.date | date: '%Y-%m-%d' }}">{{ publication.date | date: '%Y' }}</time>
+        {% endif %}
+      </div>
+      <div class="publication-body">
+        <h3><a href="{{ publication.url | relative_url }}">{{ publication.title | escape }}</a></h3>
+        {% if publication.status or publication.venue %}
+          <p class="publication-venue">
+            {% if publication.status %}{{ publication.status | escape }}{% if publication.venue %} at {% endif %}{% endif %}
+            {% if publication.venue %}<cite>{{ publication.venue | escape }}</cite>{% endif %}
+          </p>
+        {% endif %}
+        {% if include.show_details %}
+          {% if publication.excerpt %}<p class="publication-details">{{ publication.excerpt | strip_html | strip_newlines }}</p>{% endif %}
+          {% if publication.citation %}<p class="publication-details">{{ publication.citation }}</p>{% endif %}
+        {% endif %}
+      </div>
+      {% if publication.paperurl %}
+        <a class="paper-link" href="{{ publication.paperurl | escape }}" aria-label="PDF for {{ publication.title | escape }}">PDF</a>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

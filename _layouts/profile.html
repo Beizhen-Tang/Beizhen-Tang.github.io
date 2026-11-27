@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="{{ site.locale | default: 'en-US' | escape }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if page.url == '/' %}
+      {% assign browser_title = site.author.name %}
+    {% else %}
+      {% assign browser_title = page.title | append: ' · ' | append: site.author.name %}
+    {% endif %}
+    {% assign description = page.excerpt | default: site.description | strip_html | strip_newlines %}
+    <title>{{ browser_title | escape }}</title>
+    <meta name="description" content="{{ description | escape }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <meta property="og:title" content="{{ browser_title | escape }}">
+    <meta property="og:description" content="{{ description | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ '/images/beizhen-tang.webp' | absolute_url }}">
+    <link rel="icon" type="image/webp" href="{{ '/images/beizhen-tang.webp' | relative_url }}">
+    <script src="{{ '/assets/js/profile-theme.js' | relative_url }}"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url }}">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="profile-masthead">
+      <div class="profile-shell masthead-inner">
+        <a class="profile-brand" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>
+          <span class="brand-monogram" aria-hidden="true">BT</span>
+          {{ site.author.name | escape }}
+        </a>
+        <nav class="profile-nav" aria-label="Main navigation">
+          <a href="{{ '/' | relative_url }}#research">Research</a>
+          <a href="{{ '/publications/' | relative_url }}"{% if page.url == '/publications/' %} aria-current="page"{% endif %}>Publications</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-pressed="false" hidden>Dark mode</button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      {{ content }}
+    </main>
+
+    <footer class="profile-footer" id="contact">
+      <div class="profile-shell">
+        <div class="footer-inner">
+          <div>
+            <h2>Contact</h2>
+            {% if site.author.email %}
+              <a href="mailto:{{ site.author.email | escape }}">{{ site.author.email | escape }}</a>
+            {% endif %}
+          </div>
+          <div class="academic-links" aria-label="Academic profiles" role="group">
+            {% if site.author.googlescholar %}
+              <a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
+            {% endif %}
+            {% if site.author.orcid %}
+              <a href="{{ site.author.orcid | escape }}">ORCID</a>
+            {% endif %}
+          </div>
+        </div>
+        <p class="copyright">© {{ site.time | date: '%Y' }} {{ site.author.name | escape }}</p>
+      </div>
+    </footer>
+  </body>
+</html>
