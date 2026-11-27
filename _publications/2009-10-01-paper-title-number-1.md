@@ -6,6 +6,12 @@ permalink: /publication/2025-03-03-paper-title-number-999
 excerpt: "Keywords: Digital village; Women; Village governance; Empowerment"
 date: 2025-03-03
 venue: 'Chinese Political Science Review'
+authors:
+  - Liqin Chen
+  - Beizhen Tang
+  - Jiayi Qin
+  - Yingying Zhu
+doi: '10.1007/s41111-025-00286-2'
 slidesurl:
 paperurl: 'https://link.springer.com/content/pdf/10.1007/s41111-025-00286-2.pdf'
 citation: 

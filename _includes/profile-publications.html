@@ -1,6 +1,5 @@
-{% assign item_count = include.count | default: include.items.size %}
 <ul class="publication-list" role="list">
-  {% for publication in include.items limit: item_count %}
+  {% for publication in include.items %}
     <li class="publication-item">
       <div class="publication-year">
         {% if publication.date %}
@@ -8,20 +7,37 @@
         {% endif %}
       </div>
       <div class="publication-body">
-        <h3><a href="{{ publication.url | relative_url }}">{{ publication.title | escape }}</a></h3>
-        {% if publication.status or publication.venue %}
-          <p class="publication-venue">
-            {% if publication.status %}{{ publication.status | escape }}{% if publication.venue %} at {% endif %}{% endif %}
-            {% if publication.venue %}<cite>{{ publication.venue | escape }}</cite>{% endif %}
+        <h3>{{ publication.title | escape }}</h3>
+        {% if publication.authors %}
+          <p class="publication-authors">
+            {% for author in publication.authors %}
+              {%- if author == site.author.name -%}
+                <strong>{{ author | escape }}</strong>
+              {%- else -%}
+                {{ author | escape }}
+              {%- endif -%}
+              {%- unless forloop.last %}, {% endunless -%}
+            {% endfor %}
           </p>
         {% endif %}
-        {% if include.show_details %}
-          {% if publication.excerpt %}<p class="publication-details">{{ publication.excerpt | strip_html | strip_newlines }}</p>{% endif %}
-          {% if publication.citation %}<p class="publication-details">{{ publication.citation }}</p>{% endif %}
+        {% if publication.status or publication.venue %}
+          <p class="publication-venue">
+            {% if publication.venue %}<cite>{{ publication.venue | escape }}</cite>{% endif %}
+            {% if publication.status %}
+              <span class="publication-status">{{ publication.status | replace: 'Revise & Resubmit (R&R)', 'R&R' | escape }}</span>
+            {% endif %}
+          </p>
         {% endif %}
       </div>
-      {% if publication.paperurl %}
-        <a class="paper-link" href="{{ publication.paperurl | escape }}" aria-label="PDF for {{ publication.title | escape }}">PDF</a>
+      {% if publication.paperurl or publication.doi %}
+        <div class="publication-links">
+          {% if publication.paperurl %}
+            <a class="paper-link" href="{{ publication.paperurl | escape }}" aria-label="PDF for {{ publication.title | escape }}">PDF</a>
+          {% endif %}
+          {% if publication.doi %}
+            <a class="paper-link" href="https://doi.org/{{ publication.doi | escape }}" aria-label="DOI for {{ publication.title | escape }}">DOI</a>
+          {% endif %}
+        </div>
       {% endif %}
     </li>
   {% endfor %}

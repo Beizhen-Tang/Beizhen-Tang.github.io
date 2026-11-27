@@ -6,6 +6,10 @@ permalink: /publication/2026-01-23-paper-title-number-998
 excerpt: "Keywords: Smart City; Urban Governance; Civic Participation; Digital Inclusion"
 date: 2026-01-23
 venue: 'Telematics and Informatics'
+authors:
+  - Beizhen Tang
+  - Daniel P. Aldrich
+doi: '10.1016/j.tele.2026.102376'
 slidesurl: 
 paperurl: 'https://beizhen-tang.github.io/files/tele.pdf'
 citation:
