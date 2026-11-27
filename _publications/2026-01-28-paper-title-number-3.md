@@ -5,6 +5,14 @@ category: UR
 permalink: 
 venue: "Technology in Society"
 status: "Revise & Resubmit (R&R)"
+authors:
+  - Beizhen Tang
+  - Dongni Fu
+  - Jialin Ye
+  - Yuzhi Feng
+  - Peijia Bao
+corresponding_authors:
+  - Beizhen Tang
 date: 2026-01-28
 citation:
 excerpt: "Keywords: AI; Media Framing; Media Sentiment; AI Governance"
