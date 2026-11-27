@@ -41,6 +41,10 @@ redirect_from:
 <section class="publications" id="publications" aria-labelledby="publications-heading">
   <div class="profile-shell">
     <h2 id="publications-heading">Publications</h2>
+    <p class="publication-legend">
+      <span>* Corresponding author</span>
+      <span>† Co-first author</span>
+    </p>
     {% include profile-publications.html items=publications %}
   </div>
 </section>

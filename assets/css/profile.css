@@ -240,7 +240,16 @@ a:focus-visible, button:focus-visible {
 }
 
 .publications h2 {
-  margin-bottom: 1.15rem;
+  margin-bottom: .55rem;
+}
+
+.publication-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: .92rem;
 }
 
 .publication-list {
@@ -281,18 +290,12 @@ a:focus-visible, button:focus-visible {
   font-weight: 650;
 }
 
-.corresponding-author-mark {
+.publication-author-mark {
   margin-inline-start: .08em;
   color: var(--accent);
   font-size: .82em;
   font-weight: 700;
   line-height: 0;
-}
-
-.corresponding-author-note {
-  margin-top: .8rem;
-  color: var(--muted);
-  font-size: .92rem;
 }
 
 .publication-venue {
