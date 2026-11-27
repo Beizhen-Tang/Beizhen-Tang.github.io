@@ -8,11 +8,20 @@
     <title>{{ browser_title | escape }}</title>
     <meta name="description" content="{{ description | escape }}">
     <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <meta property="og:site_name" content="{{ site.author.name | escape }}">
     <meta property="og:title" content="{{ browser_title | escape }}">
     <meta property="og:description" content="{{ description | escape }}">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
     <meta property="og:image" content="{{ site.author.avatar | prepend: '/images/' | absolute_url }}">
     <link rel="icon" type="image/png" sizes="64x64" href="{{ '/images/profile-icon.png' | relative_url }}">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": {{ site.author.name | jsonify }},
+        "url": {{ '/' | absolute_url | jsonify }}
+      }
+    </script>
     <script src="{{ '/assets/js/profile-theme.js' | relative_url }}"></script>
     <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url }}">
   </head>
@@ -20,7 +29,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="profile-masthead">
       <div class="profile-shell masthead-inner">
-        <a class="profile-brand" href="#research">
+        <a class="profile-brand" href="#profile">
           <span class="brand-monogram" aria-hidden="true">B</span>
           {{ site.author.name | escape }}
         </a>

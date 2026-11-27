@@ -183,13 +183,6 @@ a:focus-visible, button:focus-visible {
   font-size: clamp(2.65rem, 5.1vw, 3.5rem);
 }
 
-.hero-lead {
-  max-width: 39rem;
-  margin-top: .85rem;
-  font-size: 1.075rem;
-  line-height: 1.65;
-}
-
 .education {
   display: grid;
   margin-top: .65rem;
@@ -232,6 +225,40 @@ a:focus-visible, button:focus-visible {
   width: 100%;
   height: auto;
   border-radius: .15rem;
+}
+
+.research {
+  padding-block: clamp(2.55rem, 4.1vw, 3.45rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.research-overview {
+  max-width: 48rem;
+  margin-top: .8rem;
+  font-size: 1.075rem;
+}
+
+.research-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem clamp(1.75rem, 4.5vw, 3.5rem);
+  margin-top: 1.45rem;
+  padding-inline-start: 1.15rem;
+}
+
+.research-topics li::marker {
+  color: var(--accent);
+}
+
+.research-topics h3 {
+  font-size: 1.075rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.research-topics p {
+  margin-top: .35rem;
+  color: var(--muted);
 }
 
 .publications {
@@ -386,6 +413,11 @@ a:focus-visible, button:focus-visible {
 
   .profile-portrait {
     width: min(100%, 14.5rem);
+  }
+
+  .research-topics {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
   }
 
   .publication-item {
