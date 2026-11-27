@@ -38,10 +38,12 @@
       {% if publication.paperurl or publication.doi %}
         <div class="publication-links">
           {% if publication.paperurl %}
-            <a class="paper-link" href="{{ publication.paperurl | escape }}" aria-label="PDF for {{ publication.title | escape }}">PDF</a>
+            <a class="paper-link" href="{{ publication.paperurl | escape }}" target="_blank" rel="noopener"
+               aria-label="PDF for {{ publication.title | escape }}">PDF</a>
           {% endif %}
           {% if publication.doi %}
-            <a class="paper-link" href="https://doi.org/{{ publication.doi | escape }}" aria-label="DOI for {{ publication.title | escape }}">DOI</a>
+            <a class="paper-link" href="https://doi.org/{{ publication.doi | escape }}" target="_blank" rel="noopener"
+               aria-label="DOI for {{ publication.title | escape }}">DOI</a>
           {% endif %}
         </div>
       {% endif %}

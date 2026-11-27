@@ -22,10 +22,10 @@ redirect_from:
             <a class="profile-email" href="mailto:{{ site.author.email | escape }}">{{ site.author.email | escape }}</a>
           {% endif %}
           {% if site.author.googlescholar %}
-            <a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
+            <a href="{{ site.author.googlescholar | escape }}" target="_blank" rel="noopener">Google Scholar</a>
           {% endif %}
           {% if site.author.orcid %}
-            <a href="{{ site.author.orcid | escape }}">ORCID</a>
+            <a href="{{ site.author.orcid | escape }}" target="_blank" rel="noopener">ORCID</a>
           {% endif %}
         </div>
       {% endif %}
