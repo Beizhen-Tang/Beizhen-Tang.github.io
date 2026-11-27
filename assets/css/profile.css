@@ -13,10 +13,6 @@
   --button-text: #fff;
   --status-background: #f2ead8;
   --status-ink: #594416;
-  --footer: #18372d;
-  --footer-text: #eff8f1;
-  --footer-muted: #c3d8cd;
-  --footer-line: #507265;
   --serif: Palatino, 'Palatino Linotype', Georgia, serif;
   --sans: 'Segoe UI', system-ui, sans-serif;
 }
@@ -34,7 +30,6 @@
   --button-text: #132b1f;
   --status-background: #463a24;
   --status-ink: #f4dfab;
-  --footer: #102019;
 }
 
 *, *::before, *::after {
@@ -64,7 +59,7 @@ h1, h2 {
 }
 
 h2 {
-  font-size: clamp(1.95rem, 4vw, 2.75rem);
+  font-size: clamp(1.85rem, 3.35vw, 2.28rem);
 }
 
 a {
@@ -181,23 +176,23 @@ a:focus-visible, button:focus-visible {
   grid-template-columns: minmax(0, 1fr) clamp(12rem, 24vw, 16.25rem);
   align-items: center;
   gap: clamp(1.65rem, 5vw, 4rem);
-  padding-block: clamp(2.8rem, 4.8vw, 4rem);
+  padding-block: clamp(2.45rem, 4.3vw, 3.55rem);
 }
 
 .hero-copy h1 {
-  font-size: clamp(2.75rem, 6vw, 4.4rem);
+  font-size: clamp(2.65rem, 5.1vw, 3.5rem);
 }
 
 .hero-lead {
   max-width: 39rem;
-  margin-top: .95rem;
-  font-size: clamp(1.06rem, 1.65vw, 1.16rem);
+  margin-top: .85rem;
+  font-size: 1.075rem;
   line-height: 1.65;
 }
 
 .education {
   display: grid;
-  margin-top: 1.25rem;
+  margin-top: .65rem;
   color: var(--muted);
   font-size: .96rem;
   line-height: 1.55;
@@ -206,6 +201,23 @@ a:focus-visible, button:focus-visible {
 .education strong {
   color: var(--ink);
   font-weight: 620;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  margin-top: .55rem;
+  font-size: .96rem;
+  font-weight: 550;
+}
+
+.profile-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.85rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .profile-portrait {
@@ -223,7 +235,7 @@ a:focus-visible, button:focus-visible {
 }
 
 .publications {
-  padding-block: clamp(2.7rem, 4.65vw, 4rem);
+  padding-block: clamp(2.55rem, 4.1vw, 3.45rem);
   background: var(--surface);
 }
 
@@ -255,7 +267,7 @@ a:focus-visible, button:focus-visible {
 }
 
 .publication-item h3 {
-  font: 600 clamp(1.2rem, 2.25vw, 1.46rem)/1.35 var(--serif);
+  font: 600 clamp(1.18rem, 1.75vw, 1.33rem)/1.4 var(--serif);
 }
 
 .publication-authors, .publication-venue {
@@ -267,6 +279,20 @@ a:focus-visible, button:focus-visible {
 .publication-authors strong {
   color: var(--ink);
   font-weight: 650;
+}
+
+.corresponding-author-mark {
+  margin-inline-start: .08em;
+  color: var(--accent);
+  font-size: .82em;
+  font-weight: 700;
+  line-height: 0;
+}
+
+.corresponding-author-note {
+  margin-top: .8rem;
+  color: var(--muted);
+  font-size: .92rem;
 }
 
 .publication-venue {
@@ -310,43 +336,9 @@ a:focus-visible, button:focus-visible {
 }
 
 .profile-footer {
-  padding-block: clamp(2.3rem, 4.4vw, 3.85rem) 1.5rem;
-  background: var(--footer);
-  color: var(--footer-text);
-}
-
-.footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem 2.5rem;
-  padding-bottom: 1.35rem;
-}
-
-.profile-footer h2 {
-  margin-bottom: .35rem;
-  font-size: clamp(1.85rem, 3.8vw, 2.7rem);
-}
-
-.profile-footer a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: var(--footer-text);
-  overflow-wrap: anywhere;
-}
-
-.academic-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .25rem 1.45rem;
-}
-
-.copyright {
-  padding-top: .95rem;
-  border-top: 1px solid var(--footer-line);
-  color: var(--footer-muted);
+  padding-block: 1.15rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
   font-size: .875rem;
 }
 
@@ -386,7 +378,7 @@ a:focus-visible, button:focus-visible {
   }
 
   .hero-copy h1 {
-    font-size: clamp(2.6rem, 10vw, 3.7rem);
+    font-size: clamp(2.35rem, 8.5vw, 3.15rem);
   }
 
   .profile-portrait {
@@ -404,5 +396,11 @@ a:focus-visible, button:focus-visible {
 
   .publication-links {
     margin-top: .25rem;
+  }
+}
+
+@media (max-width: 26rem) {
+  .profile-email {
+    flex-basis: 100%;
   }
 }

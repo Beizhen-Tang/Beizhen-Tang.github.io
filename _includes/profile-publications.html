@@ -1,3 +1,4 @@
+{% assign has_corresponding_author = false %}
 <ul class="publication-list" role="list">
   {% for publication in include.items %}
     <li class="publication-item">
@@ -15,6 +16,10 @@
                 <strong>{{ author | escape }}</strong>
               {%- else -%}
                 {{ author | escape }}
+              {%- endif -%}
+              {%- if publication.corresponding_authors contains author -%}
+                {%- assign has_corresponding_author = true -%}
+                <sup class="corresponding-author-mark" title="Corresponding author">*</sup>
               {%- endif -%}
               {%- unless forloop.last %}, {% endunless -%}
             {% endfor %}
@@ -42,3 +47,6 @@
     </li>
   {% endfor %}
 </ul>
+{% if has_corresponding_author %}
+  <p class="corresponding-author-note">* Corresponding author</p>
+{% endif %}

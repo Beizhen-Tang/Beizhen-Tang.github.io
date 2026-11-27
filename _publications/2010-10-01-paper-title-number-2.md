@@ -9,6 +9,8 @@ venue: 'Telematics and Informatics'
 authors:
   - Beizhen Tang
   - Daniel P. Aldrich
+corresponding_authors:
+  - Beizhen Tang
 doi: '10.1016/j.tele.2026.102376'
 slidesurl: 
 paperurl: 'https://beizhen-tang.github.io/files/tele.pdf'

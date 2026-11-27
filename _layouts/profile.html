@@ -11,7 +11,7 @@
     <meta property="og:title" content="{{ browser_title | escape }}">
     <meta property="og:description" content="{{ description | escape }}">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
-    <meta property="og:image" content="{{ '/images/beizhen-tang.webp' | absolute_url }}">
+    <meta property="og:image" content="{{ site.author.avatar | prepend: '/images/' | absolute_url }}">
     <link rel="icon" type="image/png" sizes="64x64" href="{{ '/images/profile-icon.png' | relative_url }}">
     <script src="{{ '/assets/js/profile-theme.js' | relative_url }}"></script>
     <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url }}">
@@ -27,7 +27,6 @@
         <nav class="profile-nav" aria-label="Main navigation">
           <a href="#research">Research</a>
           <a href="#publications">Publications</a>
-          <a href="#contact">Contact</a>
         </nav>
         <button class="theme-toggle" type="button" aria-pressed="false" hidden>Dark mode</button>
       </div>
@@ -37,26 +36,8 @@
       {{ content }}
     </main>
 
-    <footer class="profile-footer" id="contact">
-      <div class="profile-shell">
-        <div class="footer-inner">
-          <div>
-            <h2>Contact</h2>
-            {% if site.author.email %}
-              <a href="mailto:{{ site.author.email | escape }}">{{ site.author.email | escape }}</a>
-            {% endif %}
-          </div>
-          <div class="academic-links" aria-label="Academic profiles" role="group">
-            {% if site.author.googlescholar %}
-              <a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
-            {% endif %}
-            {% if site.author.orcid %}
-              <a href="{{ site.author.orcid | escape }}">ORCID</a>
-            {% endif %}
-          </div>
-        </div>
-        <p class="copyright">© {{ site.time | date: '%Y' }} {{ site.author.name | escape }}</p>
-      </div>
+    <footer class="profile-footer">
+      <p class="profile-shell">© {{ site.time | date: '%Y' }} {{ site.author.name | escape }}</p>
     </footer>
   </body>
 </html>
